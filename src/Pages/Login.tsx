@@ -1,0 +1,147 @@
+import { Link, useNavigate } from "react-router-dom";
+import { MoveLeft, MoveRight } from "lucide-react";
+import whiteLogo from "../assets/whiteLogo.png";
+import Button from "../Components/Button";
+import Input from "../Components/Input";
+import { useState } from "react";
+import axios from "axios";
+import { Eye, EyeOff } from "lucide-react";
+
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+
+  async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const response = await axios.post(
+        "/api/v1/login",
+        {
+          user: {
+            email: email,
+            password: password,
+          },
+        },
+        {
+          withCredentials: true,
+        },
+      );
+      console.log(response);
+      alert("Login successful");
+      navigate("/dashboard");
+
+      setEmail("");
+      setPassword("");
+    } catch (err) {
+      console.log(err);
+      alert("Login failed!, Please check your credentials!");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="flex min-h-screen">
+      <aside className="hidden w-[40%] shrink-0 bg-[#126B82] p-8 text-white md:flex md:flex-col md:justify-between">
+        <img src={whiteLogo} alt="Clinix" className="h-auto w-28" />
+
+        <div className="max-w-md">
+          <p className="mb-3 text-xs font-semibold tracking-[0.2em]">
+            CARE, CONNECTED
+          </p>
+          <h1 className="text-4xl leading-tight">
+            A healthier you starts <span className="font-semibold">here.</span>
+          </h1>
+          <p className="mt-4 text-sm leading-6 text-white/80">
+            One simple place to stay connected to your care team and health
+            journey.
+          </p>
+        </div>
+
+        <p className="text-sm text-white/70">© 2026 Clinix Hospital</p>
+      </aside>
+
+      <section className="flex flex-1 items-center justify-center px-6 py-10">
+        <div className="w-full max-w-md">
+          <Link
+            to="/"
+            className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#126B82] cursor-pointer transition-all duration-300 hover:translate-y-1"
+          >
+            <MoveLeft className="h-4 w-4" />
+            Back to home
+          </Link>
+
+          <p className="text-xs font-semibold tracking-[0.18em] text-gray-500">
+            PATIENT & STAFF PORTAL
+          </p>
+          <h2 className="mt-2 text-3xl font-semibold text-gray-900">
+            Welcome back
+          </h2>
+          <p className="mt-2 text-sm text-gray-500">
+            Sign in to continue to your Clinix workspace.
+          </p>
+
+          <form onSubmit={handleLogin} className="mt-8 space-y-5">
+            <label className="block text-sm font-medium text-gray-700">
+              Email address
+              <Input
+                name="email"
+                value={email}
+                required={true}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="anisha.rai@clinix.org"
+                variant="email"
+                className="mt-2 w-full"
+              />
+            </label>
+
+            <label className="block text-sm font-medium text-gray-700">
+              Password
+              <div className="relative">
+                <Input
+                  name="password"
+                  value={password}
+                  required={true}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  variant={showLoginPassword ? "text" : "password"}
+                  className="mt-2 w-full"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowLoginPassword((visible) => !visible)}
+                  aria-label={
+                    showLoginPassword ? "Hide password" : "Show password"
+                  }
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600"
+                >
+                  {showLoginPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
+              </div>
+            </label>
+
+            <Button
+              type="submit"
+              className="flex w-full items-center justify-center gap-2"
+            >
+              {loading ? (
+                "Logging in..."
+              ) : (
+                <>
+                  Log in <MoveRight className="h-4 w-4" />
+                </>
+              )}
+            </Button>
+          </form>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default Login;
