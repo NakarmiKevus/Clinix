@@ -48,18 +48,30 @@ function Login() {
   return (
     <main className="flex min-h-screen">
       <aside className="hidden w-[40%] shrink-0 bg-[#126B82] p-8 text-white md:flex md:flex-col md:justify-between">
-        <img src={whiteLogo} alt="Clinix" className="h-auto w-28" />
+        <Link
+          to="/"
+          className="cursor-pointer transition-all duration-300 hover:translate-y-1"
+        >
+          <img src={whiteLogo} alt="Clinix" className="h-auto w-28" />
+        </Link>
 
         <div className="max-w-md">
-          <p className="mb-3 text-xs font-semibold tracking-[0.2em]">
+          <p className="mb-3 text-xs font-semibold tracking-[0.2em] font-manrope">
             CARE, CONNECTED
           </p>
-          <h1 className="text-4xl leading-tight">
-            A healthier you starts <span className="font-semibold">here.</span>
+          <h1 className="text-6xl leading-tight font-manrope font-bold">
+            A healthier you starts{" "}
+            <span className="font-normal font-playfair">here.</span>
           </h1>
-          <p className="mt-4 text-sm leading-6 text-white/80">
+          <p className="mt-4 leading-6 text-white/80">
             One simple place to stay connected to your care team and health
             journey.
+          </p>
+          <p className="mt-6 text-2xl ">
+            |
+            <span className="ml-2 text-sm leading-6 text-white/80 font-playfair">
+              “The best care begins with listening.”
+            </span>
           </p>
         </div>
 
@@ -102,7 +114,7 @@ function Login() {
 
             <label className="block text-sm font-medium text-gray-700">
               Password
-              <div className="relative">
+              <div className="relative flex item-center justify-center">
                 <Input
                   name="password"
                   value={password}
@@ -137,6 +149,15 @@ function Login() {
                 </>
               )}
             </Button>
+            <Link
+              to="/signup"
+              className="flex text-center cursor-pointer transition-all duration-300 hover:translate-y-1"
+            >
+              <p className="text-sm text-gray-500 mr-2">New to Clinix?</p>
+              <span className=" text-sm text-[#126B82]">
+                Create patient account
+              </span>
+            </Link>
           </form>
         </div>
       </section>

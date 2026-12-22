@@ -11,50 +11,37 @@ function NavBar() {
       <div className="flex justify-between gap-4">
         <NavLink
           to="/"
-          className={({ isActive }) =>
-            isActive
-              ? "text-[#126B82] text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-              : "text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-          }
+          className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
         >
           Home
         </NavLink>
+
         <NavLink
-          to="/doctor"
-          className={({ isActive }) =>
-            isActive
-              ? "text-[#126B82] text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-              : "text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-          }
+          to="/dashboard/transactions"
+          className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
         >
           Doctors
         </NavLink>
-        <NavLink
-          to="/about"
-          className={({ isActive }) =>
-            isActive
-              ? "text-[#126B82] text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-              : "text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-          }
+
+        <Link
+          to="/dashboard/budgetPlanner"
+          className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
         >
           About us
-        </NavLink>
-        <NavLink
-          to="/contact"
-          className={({ isActive }) =>
-            isActive
-              ? "text-[#126B82] text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-              : "text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
-          }
+        </Link>
+
+        <Link
+          to="/dashboard/cashflow"
+          className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1 hover:text-[#126B82]"
         >
           Contact
-        </NavLink>
+        </Link>
       </div>
       <div className="flex justify-between gap-4">
         <Link to="/login">
           <Button varient="secondary">Log in</Button>
         </Link>
-        <Link to="/signup">
+        <Link to="/login">
           <Button>Create account</Button>
         </Link>
       </div>
