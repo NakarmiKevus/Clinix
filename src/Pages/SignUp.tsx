@@ -8,11 +8,19 @@ import axios from "axios";
 import { Eye, EyeOff } from "lucide-react";
 
 function SignUp() {
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const [showLoginPassword, setShowLoginPassword] = useState(false);
+
+  const [showSignUpPassword, setShowSignUpPassword] = useState(false);
+  const [showSignUpConfirmPassword, setShowSignUpConfirmPassword] =
+    useState(false);
 
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -20,11 +28,15 @@ function SignUp() {
 
     try {
       const response = await axios.post(
-        "/api/v1/login",
+        "/api/v1/register",
         {
           user: {
+            fullName: fullName,
             email: email,
+            phone: phone,
+            address: address,
             password: password,
+            confirmPassword: confirmPassword,
           },
         },
         {
@@ -32,14 +44,18 @@ function SignUp() {
         },
       );
       console.log(response);
-      alert("Login successful");
+      alert("Account created successfulyl");
       navigate("/dashboard");
 
+      setFullName("");
       setEmail("");
+      setPhone("");
+      setAddress("");
       setPassword("");
+      setConfirmPassword("");
     } catch (err) {
       console.log(err);
-      alert("Login failed!, Please check your credentials!");
+      alert("SignUp failed!, Please check your credentials!");
     } finally {
       setLoading(false);
     }
@@ -102,12 +118,12 @@ function SignUp() {
             <label className="block text-sm font-medium text-gray-700">
               Full name
               <Input
-                name="email"
-                value={email}
+                name="text"
+                value={fullName}
                 required={true}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => setFullName(e.target.value)}
                 placeholder="Your full name"
-                variant="email"
+                variant="text"
                 className="mt-2 w-full"
               />
             </label>
@@ -127,23 +143,23 @@ function SignUp() {
               Phone number
               <Input
                 name="Phone number"
-                value={email}
+                value={phone}
                 required={true}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => setPhone(e.target.value)}
                 placeholder="+977 98X XXX XXXX"
-                variant="email"
+                variant="text"
                 className="mt-2 w-full"
               />
             </label>
             <label className="block text-sm font-medium text-gray-700">
               Address
               <Input
-                name="email"
-                value={email}
+                name="text"
+                value={address}
                 required={true}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => setAddress(e.target.value)}
                 placeholder="Street, city"
-                variant="email"
+                variant="text"
                 className="mt-2 w-full"
               />
             </label>
@@ -157,18 +173,22 @@ function SignUp() {
                   required={true}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a strong password"
-                  variant={showLoginPassword ? "text" : "password"}
+                  variant={showSignUpPassword ? "text" : "password"}
                   className="mt-2 w-full"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowLoginPassword((visible) => !visible)}
+                  onClick={() => setShowSignUpPassword((visible) => !visible)}
                   aria-label={
-                    showLoginPassword ? "Hide password" : "Show password"
+                    showSignUpPassword ? "Hide password" : "Show password"
                   }
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600"
                 >
-                  {showLoginPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                  {showSignUpPassword ? (
+                    <EyeOff size={20} />
+                  ) : (
+                    <Eye size={20} />
+                  )}
                 </button>
               </div>
             </label>
@@ -177,22 +197,30 @@ function SignUp() {
               <div className="relative flex items-center justify-center">
                 <Input
                   name="password"
-                  value={password}
+                  value={confirmPassword}
                   required={true}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm your password"
-                  variant={showLoginPassword ? "text" : "password"}
+                  variant={showSignUpConfirmPassword ? "text" : "password"}
                   className="mt-2 w-full"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowLoginPassword((visible) => !visible)}
+                  onClick={() =>
+                    setShowSignUpConfirmPassword((visible) => !visible)
+                  }
                   aria-label={
-                    showLoginPassword ? "Hide password" : "Show password"
+                    showSignUpConfirmPassword
+                      ? "Hide password"
+                      : "Show password"
                   }
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600"
                 >
-                  {showLoginPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                  {showSignUpConfirmPassword ? (
+                    <EyeOff size={20} />
+                  ) : (
+                    <Eye size={20} />
+                  )}
                 </button>
               </div>
             </label>
