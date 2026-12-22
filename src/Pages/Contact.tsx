@@ -45,12 +45,12 @@ function Contact() {
   }, []);
 
   return (
-    <main className="max-w-7xl mx-auto p-4 flex justify-between items-center gap-4">
-      <div className=" px-20 flex flex-col gap-6">
-        <p className="mb-3 font-semibold tracking-[0.2em] font-manrope">
+    <section className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-20 py-8 sm:py-12">
+      <div className="flex w-full flex-col gap-4 sm:gap-6">
+        <p className="mb-1 sm:mb-3 font-semibold tracking-[0.2em] font-manrope">
           WE'RE HERE TO HELP
         </p>
-        <h1 className="text-6xl leading-tight font-manrope font-bold">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-tight font-manrope font-bold">
           Let's
           <span className="font-normal font-playfair text-[#126B82] ml-2">
             talk.
@@ -59,9 +59,11 @@ function Contact() {
         <p className="mt-2 text-gray-500">
           Reach out to our team for general enquiries and appointment support.
         </p>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {loading ? (
-            <p>Loading hospital information...</p>
+            <p className="text-gray-500 sm:col-span-2">
+              Loading hospital information...
+            </p>
           ) : (
             <>
               {infos.map((info, index) => (
@@ -71,7 +73,7 @@ function Contact() {
           )}
         </div>
       </div>
-    </main>
+    </section>
   );
 }
 
