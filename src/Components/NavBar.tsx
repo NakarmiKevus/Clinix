@@ -17,21 +17,21 @@ function NavBar() {
         </NavLink>
 
         <NavLink
-          to="/dashboard/transactions"
+          to="/dashboard"
           className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
         >
           Doctors
         </NavLink>
 
         <Link
-          to="/dashboard/budgetPlanner"
+          to="/aboutus"
           className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1"
         >
           About us
         </Link>
 
         <Link
-          to="/dashboard/cashflow"
+          to="/contact"
           className="text-slate-700 text-sm cursor-pointer transition-all duration-300 hover:translate-y-1 hover:text-[#126B82]"
         >
           Contact
@@ -41,7 +41,7 @@ function NavBar() {
         <Link to="/login">
           <Button varient="secondary">Log in</Button>
         </Link>
-        <Link to="/login">
+        <Link to="/signup">
           <Button>Create account</Button>
         </Link>
       </div>
