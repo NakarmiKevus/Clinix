@@ -47,10 +47,10 @@ function Contact() {
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-20 py-8 sm:py-12">
       <div className="flex w-full flex-col gap-4 sm:gap-6">
-        <p className="mb-1 sm:mb-3 font-semibold tracking-[0.2em] font-manrope">
+        <p className="font-manrope text-xs sm:text-sm font-semibold tracking-[0.2em] text-gray-500">
           WE'RE HERE TO HELP
         </p>
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-tight font-manrope font-bold">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-tight font-manrope font-extrabold">
           Let's
           <span className="font-normal font-playfair text-[#126B82] ml-2">
             talk.

@@ -1,12 +1,12 @@
 function AboutUs() {
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 py-8 sm:px-8 sm:py-12 lg:px-20 2xl:px-0">
-      <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
+    <section className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-20 py-2 sm:py-6">
+      <div className="flex min-w-0 flex-col sm:gap-6">
         <p className="font-manrope text-xs sm:text-sm font-semibold tracking-[0.2em]">
           ABOUT CLINIX
         </p>
 
-        <h1 className="min-w-0 font-manrope text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        <h1 className="min-w-0 font-manrope text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
           Healthcare should feel
           <span className="block font-playfair font-normal text-[#126B82]">
             human.
