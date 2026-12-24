@@ -3,10 +3,11 @@ import NavBar from "./Components/NavBar";
 import Landing from "./Pages/Landing";
 import Footer from "./Components/Footer";
 import Login from "./Pages/Login";
-import Dashboard from "./Pages/Dashboard";
+// import Dashboard from "./Pages/Dashboard";
 import Signup from "./Pages/SignUp";
 import AboutUs from "./Pages/AboutUs";
 import Contact from "./Pages/Contact";
+import Doctors from "./Pages/Doctors";
 
 function PublicLayout() {
   return (
@@ -32,7 +33,7 @@ function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Landing />} />
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/doctors" element={<Doctors />} />
           <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
         </Route>

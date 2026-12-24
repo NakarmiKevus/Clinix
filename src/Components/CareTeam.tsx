@@ -25,7 +25,7 @@ function CareTeam() {
             </p>
 
             <Link
-              to="/"
+              to="/doctors"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#126B82] transition-all duration-300 hover:translate-x-1"
             >
               Meet all doctors

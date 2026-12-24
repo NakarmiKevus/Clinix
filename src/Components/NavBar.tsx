@@ -29,7 +29,7 @@ function NavBar() {
             Home
           </NavLink>
           <NavLink
-            to="/dashboard"
+            to="/doctors"
             className={({ isActive }) =>
               `text-sm cursor-pointer transition-colors duration-300 hover:text-[#126B82] ${
                 isActive ? "text-[#126B82]" : "text-slate-700"

@@ -52,7 +52,7 @@ function DoctorCard({ limit }: DoctorCardProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 ">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
       {displayedDoctors.map((doctor, index) => {
         const initials = doctor.full_name
           .split(" ")
@@ -84,7 +84,7 @@ function DoctorCard({ limit }: DoctorCardProps) {
               </p>
 
               <p className="mt-1 font-manrope text-base font-semibold text-gray-900">
-                {doctor.full_name}
+                Dr.{doctor.full_name}
               </p>
 
               <p className="mt-1 text-xs text-gray-500">
