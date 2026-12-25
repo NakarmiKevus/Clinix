@@ -34,7 +34,7 @@ function CareTeam() {
           </div>
 
           {/* Right Section */}
-          <DoctorCard limit={3} />
+          <DoctorCard limit={3} selectedSpecialization={""} />
         </div>
       </div>
     </section>

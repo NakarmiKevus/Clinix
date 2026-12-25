@@ -11,6 +11,8 @@ type Specialization = {
 function Doctors() {
   const [specializations, setSpecializations] = useState<Specialization[]>([]);
   const [selectedSpecialization, setSelectedSpecialization] = useState("");
+  const [searchedDoctor, setSearchDoctor] = useState("");
+
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -59,6 +61,8 @@ function Doctors() {
               <input
                 type="text"
                 placeholder="Search doctors or specialties..."
+                value={searchedDoctor}
+                onChange={(e) => setSearchDoctor(e.target.value)}
                 className="w-full outline-none text-sm"
               />
             </div>
@@ -72,14 +76,19 @@ function Doctors() {
                 Select Specialization
               </option>
               {specializations.map((specialization) => (
-                <option key={specialization.id} value={specialization.id}>
+                <option key={specialization.id} value={specialization.name}>
                   {specialization.name}
                 </option>
               ))}
             </select>
           </div>
 
-          <DoctorCard />
+          <div className="mt-10">
+            <DoctorCard
+              selectedSpecialization={selectedSpecialization}
+              searchedDoctor={searchedDoctor}
+            />
+          </div>
         </div>
       </div>
     </section>

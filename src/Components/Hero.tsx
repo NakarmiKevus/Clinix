@@ -4,6 +4,7 @@ import Down from "../assets/down.png";
 import Button from "./Button";
 import Container from "../assets/Container.png";
 import { MoveRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function Hero() {
   return (
@@ -25,13 +26,17 @@ function Hero() {
               health — all in one place.
             </p>
             <div className="flex gap-4 justify-start">
-              <Button className="flex items-center gap-3">
-                Book an appointment
-                <MoveRight className="h-4 w-4" />
-              </Button>
-              <Button varient="secondary" className="text-teal-700">
-                Explore our doctors
-              </Button>
+              <Link to="/doctors">
+                <Button className="flex items-center gap-3">
+                  Book an appointment
+                  <MoveRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link to="/doctors">
+                <Button varient="secondary" className="text-teal-700">
+                  Explore our doctors
+                </Button>
+              </Link>
             </div>
             <div className="flex gap-4 justify-start">
               <img src={Container} alt="container" />

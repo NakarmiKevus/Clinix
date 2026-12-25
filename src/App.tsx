@@ -8,6 +8,7 @@ import Signup from "./Pages/SignUp";
 import AboutUs from "./Pages/AboutUs";
 import Contact from "./Pages/Contact";
 import Doctors from "./Pages/Doctors";
+import DoctorProfile from "./Pages/DoctorProfile";
 
 function PublicLayout() {
   return (
@@ -34,6 +35,7 @@ function App() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Landing />} />
           <Route path="/doctors" element={<Doctors />} />
+          <Route path="/doctors/:id" element={<DoctorProfile />} />
           <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
         </Route>

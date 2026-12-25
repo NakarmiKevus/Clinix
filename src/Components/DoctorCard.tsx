@@ -12,9 +12,15 @@ type Doctor = {
 
 type DoctorCardProps = {
   limit?: number;
+  selectedSpecialization?: string;
+  searchedDoctor?: string;
 };
 
-function DoctorCard({ limit }: DoctorCardProps) {
+function DoctorCard({
+  limit,
+  selectedSpecialization = "",
+  searchedDoctor = "",
+}: DoctorCardProps) {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -38,8 +44,20 @@ function DoctorCard({ limit }: DoctorCardProps) {
     getDoctorInfo();
   }, []);
 
+  const filteredDoctors = doctors.filter((doctor) => {
+    const matchesSpecialization =
+      selectedSpecialization === "" ||
+      doctor.specialization === selectedSpecialization;
+
+    const matchesSearch = doctor.full_name
+      .toLowerCase()
+      .includes(searchedDoctor.toLowerCase());
+
+    return matchesSpecialization && matchesSearch;
+  });
+
   const displayedDoctors =
-    limit !== undefined ? doctors.slice(0, limit) : doctors;
+    limit !== undefined ? filteredDoctors.slice(0, limit) : filteredDoctors;
 
   const cardColors = ["bg-[#E6F3F2]", "bg-[#E3F3ED]", "bg-[#FFF0E7]"];
 
@@ -51,8 +69,12 @@ function DoctorCard({ limit }: DoctorCardProps) {
     return <p className="text-gray-500">No doctors available.</p>;
   }
 
+  if (filteredDoctors.length === 0) {
+    return <p className="text-gray-500">No doctors available.</p>;
+  }
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ">
       {displayedDoctors.map((doctor, index) => {
         const initials = doctor.full_name
           .split(" ")
@@ -99,7 +121,7 @@ function DoctorCard({ limit }: DoctorCardProps) {
               </span>
 
               <Link
-                to="/"
+                to={`/doctors/${doctor.id}`}
                 className="text-xs font-semibold text-teal-700 transition-colors hover:text-teal-900"
               >
                 View profile
