@@ -83,6 +83,13 @@ function DoctorProfile() {
     return <p className="text-gray-500">Doctor not found.</p>;
   }
 
+  const initials = doctor.full_name
+    .split(" ")
+    .map((name) => name[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
     <section className="w-full">
       <div className="max-w-7xl mx-auto px-4">
@@ -96,7 +103,11 @@ function DoctorProfile() {
 
           {/* Doctor Information */}
           <div className="flex gap-12 justify-start">
-            <div>GS</div>
+            <div className="flex h-60 w-60 shrink-0 items-center justify-center rounded-2xl bg-[#E6F3F2]">
+              <div className="flex h-32 w-32 items-center justify-center rounded-full bg-white text-3xl font-semibold text-teal-800 shadow-sm">
+                {initials}
+              </div>
+            </div>
 
             <div className="flex flex-col gap-4">
               <p className="font-manrope text-xs font-semibold uppercase tracking-[0.15em] text-teal-700">
@@ -193,27 +204,36 @@ function DoctorProfile() {
                   No schedules available.
                 </p>
               ) : (
-                schedule.map((item, index) => (
-                  <div
-                    key={`${item.day_of_week}-${index}`}
-                    className="mt-3 flex flex-col gap-4"
-                  >
+                <div className="mt-4 flex flex-col gap-4">
+                  <div>
                     <h4 className="font-manrope text-base font-semibold text-gray-900">
                       Working days
                     </h4>
 
-                    <p className="text-sm text-gray-600">
-                      {days[item.day_of_week]}
+                    <p className="mt-1 text-sm text-gray-600">
+                      {[
+                        ...new Set(
+                          schedule.map((item) => days[item.day_of_week]),
+                        ),
+                      ].join(", ")}
                     </p>
+                  </div>
+
+                  <div>
                     <h4 className="font-manrope text-base font-semibold text-gray-900">
                       Working hours
                     </h4>
-                    <p className="text-sm text-gray-600">
-                      {item.start_time.slice(11, 16)} –{" "}
-                      {item.end_time.slice(11, 16)}
+
+                    <p className="mt-1 text-sm text-gray-600">
+                      {schedule
+                        .map(
+                          (item) =>
+                            `${item.start_time.slice(11, 16)} – ${item.end_time.slice(11, 16)}`,
+                        )
+                        .join(", ")}
                     </p>
                   </div>
-                ))
+                </div>
               )}
             </div>
           </div>
