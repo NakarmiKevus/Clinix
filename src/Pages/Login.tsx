@@ -14,6 +14,21 @@ function Login() {
   const navigate = useNavigate();
   const [showLoginPassword, setShowLoginPassword] = useState(false);
 
+  function redirectDashboard(role: string) {
+    if (role === "admin") {
+      navigate("/admindashboard");
+    }
+    if (role === "staff") {
+      navigate("/staffdashboard");
+    }
+    if (role === "doctor") {
+      navigate("/doctordashboard");
+    }
+    if (role === "patient") {
+      navigate("/patientdashboard");
+    }
+  }
+
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
@@ -32,8 +47,10 @@ function Login() {
         },
       );
       console.log(response);
+      const role = response.data.user.role;
+
       alert("Login successful");
-      navigate("/dashboard");
+      redirectDashboard(role);
 
       setEmail("");
       setPassword("");

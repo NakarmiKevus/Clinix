@@ -9,6 +9,10 @@ import AboutUs from "./Pages/AboutUs";
 import Contact from "./Pages/Contact";
 import Doctors from "./Pages/Doctors";
 import DoctorProfile from "./Pages/DoctorProfile";
+import AdminDashboard from "./Pages/AdminDashboard";
+import DoctorDashboard from "./Pages/DoctorDashboard";
+import StaffDashboard from "./Pages/StaffDashboard";
+import PatientDashboard from "./Pages/PatientDashboard";
 
 function PublicLayout() {
   return (
@@ -42,6 +46,10 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/admindashboard" element={<AdminDashboard />} />
+        <Route path="/doctordashboard" element={<DoctorDashboard />} />
+        <Route path="/staffdashboard" element={<StaffDashboard />} />
+        <Route path="/patientdashboard" element={<PatientDashboard />} />
       </Routes>
     </BrowserRouter>
   );
