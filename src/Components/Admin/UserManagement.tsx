@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import SearchBar from "../SearchBar";
+import Pagination from "../Pagination";
 
 type Users = {
   id: number;
@@ -19,6 +20,9 @@ function UserManagement() {
 
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const userPerPage = 5;
 
   useEffect(() => {
     async function getUsers() {
@@ -50,6 +54,14 @@ function UserManagement() {
     return matchedSearch && matchedRole;
   });
 
+  const totalPages = Math.ceil(filteredUsers.length / userPerPage);
+  const startIndex = (currentPage - 1) * userPerPage;
+
+  const currentUsers = filteredUsers.slice(
+    startIndex,
+    startIndex + userPerPage,
+  );
+
   if (loading) {
     return <p>Loading</p>;
   }
@@ -70,17 +82,17 @@ function UserManagement() {
 
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
         {/* Table heading */}
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+        {/* <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
           <div>
             <h2 className="font-semibold text-gray-800">All users</h2>
             <p className="mt-1 text-sm text-gray-500">
               {filteredUsers.length} users found
             </p>
           </div>
-        </div>
+        </div> */}
 
         {/* Search and filter */}
-        <div className="flex flex-col gap-3 border-b border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-gray-200 sm:flex-row sm:items-center sm:justify-between">
           <SearchBar
             search={search}
             setSearch={setSearch}
@@ -90,7 +102,7 @@ function UserManagement() {
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none focus:border-[#126B82]"
+            className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none focus:border-[#126B82] m-4"
           >
             <option value="">All roles</option>
             <option value="admin">Admin</option>
@@ -127,7 +139,7 @@ function UserManagement() {
             </thead>
 
             <tbody className="divide-y divide-gray-100">
-              {filteredUsers.map((user) => {
+              {currentUsers.map((user) => {
                 const roleColors: Record<string, string> = {
                   admin: "bg-[#E7F3F5] text-[#126B82]",
                   staff: "bg-[#FFF0E7] text-[#9A5B36]",
@@ -175,6 +187,13 @@ function UserManagement() {
               })}
             </tbody>
           </table>
+          {totalPages > 1 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              setCurrentPage={setCurrentPage}
+            />
+          )}
 
           {filteredUsers.length === 0 && (
             <div className="flex flex-col items-center justify-center px-5 py-12">

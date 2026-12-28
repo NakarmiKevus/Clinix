@@ -3,7 +3,7 @@ import type { AsideBarProps } from "../Types/Dashboard";
 
 function AsideBar({ navigation }: AsideBarProps) {
   return (
-    <aside className="w-64 min-h-screen bg-white border-r p-4">
+    <aside className="w-64 min-h-screen bg-white border-r border-gray-200 p-4">
       {/* Logo */}
       <h1 className="text-xl font-bold mb-8">Clinix</h1>
 
