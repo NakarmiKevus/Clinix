@@ -9,10 +9,18 @@ import AboutUs from "./Pages/AboutUs";
 import Contact from "./Pages/Contact";
 import Doctors from "./Pages/Doctors";
 import DoctorProfile from "./Pages/DoctorProfile";
-import AdminDashboard from "./Pages/AdminDashboard";
-import DoctorDashboard from "./Pages/DoctorDashboard";
-import StaffDashboard from "./Pages/StaffDashboard";
-import PatientDashboard from "./Pages/PatientDashboard";
+
+import DashboardLayout from "./Components/DashboardLayout";
+import { AdminNavigation } from "./AsideBarData";
+import Overview from "./Components/Admin/Overview";
+import AllPatients from "./Components/Admin/AllPatients";
+import AllDoctors from "./Components/Admin/AllDoctors";
+import DoctorSchedule from "./Components/Admin/DoctorSchedule";
+import MedicalCatalogue from "./Components/Admin/MedicalCatalogue";
+import MyProfile from "./Components/Admin/MyProfile";
+import Settings from "./Components/Admin/Settings";
+import UserManagement from "./Components/Admin/UserManagement";
+import Staff from "./Components/Admin/Staff";
 
 function PublicLayout() {
   return (
@@ -46,10 +54,26 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/admindashboard" element={<AdminDashboard />} />
-        <Route path="/doctordashboard" element={<DoctorDashboard />} />
-        <Route path="/staffdashboard" element={<StaffDashboard />} />
-        <Route path="/patientdashboard" element={<PatientDashboard />} />
+
+        <Route
+          path="/admindashboard"
+          element={
+            <DashboardLayout
+              navigation={AdminNavigation}
+              title="Admin Dashboard"
+            />
+          }
+        >
+          <Route index element={<Overview />} />
+          <Route path="users" element={<UserManagement />} />
+          <Route path="patients" element={<AllPatients />} />
+          <Route path="doctors" element={<AllDoctors />} />
+          <Route path="staff" element={<Staff />} />
+          <Route path="doctor-schedules" element={<DoctorSchedule />} />
+          <Route path="medicine-catalogue" element={<MedicalCatalogue />} />
+          <Route path="profile" element={<MyProfile />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
