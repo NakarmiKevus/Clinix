@@ -68,10 +68,10 @@ function AllPatient() {
           CLINIX WORKSPACE
         </p>
         <h1 className="text-2xl sm:text-3xl lg:text-4xl leading-tight font-manrope font-extrabold">
-          All patients
+          Patient management
         </h1>
         <p className="mt-2 text-gray-500">
-          View and manage patients registered in the Clinix workspace.
+          Search and view registered patient records.
         </p>
       </div>
 
