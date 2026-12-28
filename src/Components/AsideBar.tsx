@@ -16,7 +16,7 @@ function AsideBar({ navigation }: AsideBarProps) {
             className={({ isActive }) =>
               `flex items-center gap-3 p-3 rounded-lg ${
                 isActive
-                  ? "bg-teal-100 text-teal-700"
+                  ? "bg-[#E7F3F5] text-teal-700"
                   : "text-gray-600 hover:bg-gray-100"
               }`
             }

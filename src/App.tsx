@@ -21,6 +21,7 @@ import MyProfile from "./Components/Admin/MyProfile";
 import Settings from "./Components/Admin/Settings";
 import UserManagement from "./Components/Admin/UserManagement";
 import Staff from "./Components/Admin/Staff";
+import Appointments from "./Components/Admin/Appointments";
 
 function PublicLayout() {
   return (
@@ -70,6 +71,7 @@ function App() {
           <Route path="doctors" element={<AllDoctors />} />
           <Route path="staff" element={<Staff />} />
           <Route path="doctor-schedules" element={<DoctorSchedule />} />
+          <Route path="appointments" element={<Appointments />} />
           <Route path="medicine-catalogue" element={<MedicalCatalogue />} />
           <Route path="profile" element={<MyProfile />} />
           <Route path="settings" element={<Settings />} />

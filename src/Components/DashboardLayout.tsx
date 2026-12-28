@@ -6,10 +6,10 @@ import { Outlet } from "react-router-dom";
 import type { NavItem } from "../Types/Dashboard";
 import AsideBar from "./AsideBar";
 import Footer from "./Footer";
+import DashboardHead from "./DashboardHead";
 
 type DashboardLayoutProps = {
   navigation: NavItem[];
-  title?: string;
 };
 
 function DashboardLayout({ navigation }: DashboardLayoutProps) {
@@ -18,13 +18,15 @@ function DashboardLayout({ navigation }: DashboardLayoutProps) {
       <AsideBar navigation={navigation} />
 
       <div className="flex flex-1 flex-col">
-        {/* <DashboardHead title={title} /> */}
+        <DashboardHead navigation={navigation} />
 
         <main className="flex-1 p-6">
           <Outlet />
         </main>
 
-        <Footer />
+        <div>
+          <Footer />
+        </div>
       </div>
     </div>
   );
