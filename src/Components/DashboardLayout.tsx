@@ -14,13 +14,13 @@ type DashboardLayoutProps = {
 
 function DashboardLayout({ navigation }: DashboardLayoutProps) {
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen overflow-hidden">
       <AsideBar navigation={navigation} />
 
       <div className="flex flex-1 flex-col">
         <DashboardHead navigation={navigation} />
 
-        <main className="flex-1 p-6">
+        <main className="flex flex-col gap-4 w-full flex-1 overflow-y-auto">
           <Outlet />
         </main>
 
