@@ -23,7 +23,7 @@ function AllDoctor() {
   const userPerPage = 5;
 
   useEffect(() => {
-    async function getPatient() {
+    async function getDoctor() {
       setLoading(true);
 
       try {
@@ -38,10 +38,10 @@ function AllDoctor() {
       }
     }
 
-    getPatient();
+    getDoctor();
   }, []);
 
-  const filteredPatients = doctors.filter((doctor) => {
+  const filteredDoctor = doctors.filter((doctor) => {
     return (
       doctor.full_name?.toLowerCase().includes(search.toLowerCase()) ||
       doctor.email?.toLowerCase().includes(search.toLowerCase()) ||
@@ -49,10 +49,10 @@ function AllDoctor() {
     );
   });
 
-  const totalPages = Math.ceil(filteredPatients.length / userPerPage);
+  const totalPages = Math.ceil(filteredDoctor.length / userPerPage);
   const startIndex = (currentPage - 1) * userPerPage;
 
-  const currentPatients = filteredPatients.slice(
+  const currentPatients = filteredDoctor.slice(
     startIndex,
     startIndex + userPerPage,
   );
@@ -152,7 +152,7 @@ function AllDoctor() {
             />
           )}
 
-          {filteredPatients.length === 0 && (
+          {filteredDoctor.length === 0 && (
             <p className="px-4 py-6 text-center text-sm text-gray-500">
               No patients found.
             </p>
