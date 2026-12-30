@@ -17,11 +17,11 @@ import AllPatients from "./Components/Admin/AllPatients";
 import AllDoctors from "./Components/Admin/AllDoctors";
 import DoctorSchedule from "./Components/Admin/DoctorSchedule";
 import MedicalCatalogue from "./Components/Admin/MedicalCatalogue";
-import MyProfile from "./Components/Admin/MyProfile";
 import Settings from "./Components/Admin/Settings";
 import UserManagement from "./Components/Admin/UserManagement";
 import Staff from "./Components/Admin/Staff";
 import Appointments from "./Components/Admin/Appointments";
+import MyProfile from "./Components/Admin/MyProfile";
 
 function PublicLayout() {
   return (
@@ -58,12 +58,7 @@ function App() {
 
         <Route
           path="/admindashboard"
-          element={
-            <DashboardLayout
-              navigation={AdminNavigation}
-              title="Admin Dashboard"
-            />
-          }
+          element={<DashboardLayout navigation={AdminNavigation} />}
         >
           <Route index element={<Overview />} />
           <Route path="users" element={<UserManagement />} />

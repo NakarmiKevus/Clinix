@@ -6,8 +6,8 @@ type OutletHeadingProps = {
   heading: string;
   subHeading: string;
   desc: string;
-  btnText: string;
-  navigateTo: string;
+  btnText?: string;
+  navigateTo?: string;
 };
 
 function OutletHeading({
@@ -29,12 +29,14 @@ function OutletHeading({
         <p className="mt-2 text-gray-500">{desc}</p>
       </div>
 
-      <Link to={navigateTo}>
-        <Button className="flex gap-2 items-center justify-center">
-          <Plus className="h-4 w-4" />
-          {btnText}
-        </Button>
-      </Link>
+      {btnText && navigateTo && (
+        <Link to={navigateTo}>
+          <Button className="flex gap-2 items-center justify-center">
+            <Plus className="h-4 w-4" />
+            {btnText}
+          </Button>
+        </Link>
+      )}
     </div>
   );
 }
