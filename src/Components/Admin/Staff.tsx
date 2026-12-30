@@ -100,10 +100,10 @@ function Staff() {
                   Phone number
                 </th>
                 <th className="px-4 py-3 text-sm font-semibold text-gray-700">
-                  Address
+                  Designation
                 </th>
                 <th className="px-4 py-3 text-sm font-semibold text-gray-700">
-                  TEAM
+                  DEPARTMENT
                 </th>
               </tr>
             </thead>
@@ -125,11 +125,14 @@ function Staff() {
                   <td className="px-4 py-3 text-sm text-gray-700">
                     {staff.phone_number || "—"}
                   </td>
+
                   <td className="px-4 py-3 text-sm text-gray-700">
                     {staff.staff.designation || "—"}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-700">
-                    {staff.staff.department || "—"}
+                  <td className="px-5 py-4">
+                    <span className="inline-flex rounded-full px-3 py-1 text-xs font-semibold capitalize bg-[#FFF0E7] text-[#9A5B36]">
+                      {staff.staff.department || "-"}
+                    </span>
                   </td>
                 </tr>
               ))}

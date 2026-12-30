@@ -104,31 +104,63 @@ function MedicalCatalogue() {
               </tr>
             </thead>
             <tbody>
-              {currentMedicines.map((medicine) => (
-                <tr
-                  key={medicine.id}
-                  className="border-b border-gray-100 last:border-b-0"
-                >
-                  <td className="px-4 py-3 text-sm text-gray-700">
-                    {medicine.id || "—"}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-700">
-                    {medicine.name || "—"}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-700">
-                    {medicine.generic_name}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-700">
-                    {medicine.brand_name || "—"}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-700">
-                    {medicine.strength || "—"}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-700">
-                    {medicine.dosage_form || "—"}
-                  </td>
-                </tr>
-              ))}
+              {currentMedicines.map((medicine) => {
+                const dosageFormColors: Record<string, string> = {
+                  tablet: "bg-[#E7F3F5] text-[#126B82]",
+                  capsule: "bg-[#FFF0E7] text-[#9A5B36]",
+                  syrup: "bg-[#E1F3ED] text-[#207A63]",
+                  injection: "bg-[#F0EAF8] text-[#7651A6]",
+                  cream: "bg-[#FCE8EF] text-[#AD496B]",
+                  gel: "bg-[#E8EEFF] text-[#4D62A6]",
+                  spray: "bg-[#E6F4FA] text-[#287B9B]",
+                  suspension: "bg-[#FFF5DD] text-[#946B19]",
+                  solution: "bg-[#E9F1F9] text-[#426A91]",
+                  drops: "bg-[#E5F5F2] text-[#267B70]",
+                  ointment: "bg-[#F5EBE2] text-[#916044]",
+                  lotion: "bg-[#F1EDFA] text-[#7054A5]",
+                  powder: "bg-[#F2F2F2] text-[#626262]",
+                  sachet: "bg-[#FDF0E3] text-[#A56A32]",
+                  inhaler: "bg-[#E8F0F8] text-[#416B96]",
+                  suppository: "bg-[#FCECEF] text-[#A64F64]",
+                  pessary: "bg-[#F4EAF5] text-[#88558D]",
+                  mouthwash: "bg-[#E5F3E9] text-[#397A50]",
+                  patch: "bg-[#F0F0F0] text-[#626262]",
+                };
+
+                const medicineColor =
+                  dosageFormColors[medicine.dosage_form] ||
+                  "bg-gray-100 text-gray-700";
+
+                return (
+                  <tr
+                    key={medicine.id}
+                    className="border-b border-gray-100 last:border-b-0"
+                  >
+                    <td className="px-4 py-3 text-sm text-gray-700">
+                      {medicine.id || "—"}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-gray-700">
+                      {medicine.name || "—"}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-gray-700">
+                      {medicine.generic_name}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-gray-700">
+                      {medicine.brand_name || "—"}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-gray-700">
+                      {medicine.strength || "—"}
+                    </td>
+                    <td className="px-5 py-4">
+                      <span
+                        className={`${medicineColor} inline-flex rounded-full px-3 py-1 text-xs font-semibold capitalize `}
+                      >
+                        {medicine.dosage_form || "—"}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
           {totalPages > 1 && (

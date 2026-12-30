@@ -2,6 +2,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import SearchBar from "../SearchBar";
 import Pagination from "../Pagination";
+import OutletHeading from "./OutletHeading";
 
 type Doctors = {
   id: number;
@@ -62,17 +63,13 @@ function AllDoctor() {
   }
   return (
     <div className="bg-[#E7EDEF] p-6 flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <p className="font-manrope text-xs sm:text-sm font-semibold tracking-[0.2em] text-gray-500">
-          CLINIX WORKSPACE
-        </p>
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl leading-tight font-manrope font-extrabold">
-          Doctor management
-        </h1>
-        <p className="mt-2 text-gray-500">
-          Manage doctor profiles and associated accounts.
-        </p>
-      </div>
+      <OutletHeading
+        heading="Doctor management"
+        subHeading="CLINIX WORKSPACE"
+        desc="Manage doctor profiles and associated accounts."
+        btnText="Add doctor"
+        navigateTo="/"
+      />
 
       <div className="flex flex-col gap-4">
         <div className="overflow-x-auto rounded-lg bg-white">
